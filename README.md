@@ -59,3 +59,5 @@ Find me around the web
 
 </p>
 </div>
+
+[![Udemy](https://img.shields.io/badge/Udemy-A435F0?style=for-the-badge&logo=udemy&logoColor=white)](https://www.udemy.com/user/thiago-cardoso-davi-2/)
