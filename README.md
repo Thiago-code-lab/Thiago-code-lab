@@ -54,10 +54,6 @@ python -m fraud_detection demo --transactions 1000 --seed 42
 
 Valida, transforma e carrega o catálogo no PostgreSQL, com análises e gráficos no final. Python, Pandas, SQLAlchemy e Docker.
 
-<br>
-
-<a href="https://thiago-code-lab.github.io/Dashboards-Tour4Friends/"><img src="arte/t4f-performance.webp" width="100%" alt="Painel T4F Performance com reservas, demanda e insights automáticos."></a>
-
 ### [T4F Performance](https://github.com/Thiago-code-lab/Dashboards-Tour4Friends)
 
 BI de demanda, reservas e hospedagem para uma agência de turismo, com dados simulados. Projeto em equipe na Fatec Ipiranga, em React, TypeScript, FastAPI e PostgreSQL. [Abrir o painel](https://thiago-code-lab.github.io/Dashboards-Tour4Friends/)
