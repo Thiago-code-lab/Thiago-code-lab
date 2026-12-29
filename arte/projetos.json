@@ -568,5 +568,92 @@
    "Hospedagem",
    "Orçamento"
   ]
+ },
+ "phoenix": {
+  "fonte": "phoenix/core/models.py: colunas de cada tabela; phoenix/ui/main_window.py: telas",
+  "tabelas": {
+   "user_profile": 6,
+   "goals": 12,
+   "goal_milestones": 5,
+   "habits": 8,
+   "habit_logs": 5,
+   "transactions": 11,
+   "budgets": 6,
+   "accounts": 5,
+   "books": 13,
+   "health_logs": 10,
+   "workouts": 7,
+   "journal_entries": 10,
+   "projects": 8,
+   "tasks": 16,
+   "sprints": 8,
+   "focus_sessions": 8,
+   "notes": 8,
+   "reviews": 8,
+   "achievements": 9,
+   "user_achievements": 5,
+   "ai_insights": 5
+  },
+  "telas": [
+   "Dashboard",
+   "Metas",
+   "Hábitos",
+   "Finanças",
+   "Biblioteca",
+   "Saúde",
+   "Diário",
+   "Projetos",
+   "Foco",
+   "Notas",
+   "Revisões",
+   "Conquistas",
+   "Analytics",
+   "Configurações"
+  ]
+ },
+ "datalake": {
+  "fonte": "data/reservas_viagens_expandido.csv: concluídas, canceladas e reagendadas por roteiro",
+  "roteiros": {
+   "Caminho do Norte": [
+    17733,
+    1514,
+    1031
+   ],
+   "Caminho Francês": [
+    17630,
+    1381,
+    1048
+   ],
+   "Caminho Primitivo": [
+    17637,
+    1400,
+    997
+   ],
+   "Via Francigena": [
+    17689,
+    1356,
+    968
+   ],
+   "Caminho Português": [
+    17212,
+    1395,
+    1009
+   ]
+  },
+  "arquivos": [
+   "reservas",
+   "custos",
+   "clientes",
+   "avaliações",
+   "funil de vendas",
+   "marketing"
+  ],
+  "gold": [
+   "receita por mês",
+   "reservas por destino",
+   "ticket médio",
+   "cancelamentos",
+   "satisfação"
+  ]
  }
 }

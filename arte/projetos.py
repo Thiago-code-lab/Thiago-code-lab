@@ -2,12 +2,18 @@
 
     python arte/projetos.py fraudes ../aws-streaming-fraud-detection/docs/images
     python arte/projetos.py netflix ../data-engineering-netflix/docs/images
-    python arte/projetos.py t4f ../Dashboards-Tour4Friends/docs/images
+    python arte/projetos.py t4f ../Dashboards-Tour4Friends/docs/images ../Dashboards-Tour4Friends/public/projeto
+    python arte/projetos.py phoenix ../projeto-phoenix/docs/images
+    python arte/projetos.py datalake ../tour4friends-datalake/docs/images
+
+Cada imagem sai em quatro versões: README e página do projeto, para tela grande
+e celular. A da página não tem título, porque lá o título é texto.
 
 Todo ponto representa um dado do projeto. As contagens estão em projetos.json.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -315,16 +321,127 @@ def t4f_dados(pequeno):
                  "17 tabelas passam pela conferência de chaves e alimentam as 6 telas do painel.", pequeno)
 
 
+# ---------- Phoenix ----------
+
+
+def phoenix_abertura(pequeno):
+    tabelas = DADOS["phoenix"]["tabelas"]
+    ordem = sorted(tabelas.items(), key=lambda t: t[1])
+    # as cinco tabelas de 5 colunas são a cabeça e a cauda; as outras 16, da menor para a maior, são as asas
+    if pequeno:
+        largura, altura, xc, yc, passo, r = 640, 800, 320, 620, 21, 7.4
+    else:
+        largura, altura, xc, yc, passo, r = 1200, 880, 600, 676, 32, 11
+    corpo = ""
+    for i, (nome, colunas) in enumerate(ordem):
+        lado, asa = -1 if i % 2 else 1, i >= 5
+        subida = (i - 5) // 2 / 7
+        pena = ""
+        for k in range(colunas):
+            if i == 0:
+                x, y = xc, yc - passo * (2.4 - k * 0.72)
+            elif asa:
+                raio, giro = passo * (1.7 + k), np.radians(5 - subida * 37 - k * (1.1 + subida * 0.35))
+                x, y = xc + lado * np.cos(giro) * raio, yc + np.sin(giro) * raio
+            else:
+                raio, giro = passo * (1.9 + k * 0.82), np.radians(90 - (10 if i > 2 else 27))
+                x, y = xc + lado * np.cos(giro) * raio, yc + np.sin(giro) * raio
+            pena += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r * (0.6 + 0.4 * min(k / 8, 1) if asa else 0.8):.1f}"/>'
+        corpo += f'<g class="p" fill="{PRETO if asa else MOSTARDA}" style="--g:{lado * (20 + subida * 60) if asa else 0:.0f}deg;transform-origin:{xc}px {yc}px">{pena}</g>'
+    if pequeno:
+        corpo += linhas(TITULO, ["Projeto", "Phoenix"], 34, 92, 74, PRETO, 1.02) + linhas(
+            TEXTO, ["Vida pessoal em um só aplicativo.", "Cada pena é uma tabela do banco,", "cada ponto é uma coluna"], 37, 220, 30, PRETO)
+    else:
+        corpo += TITULO.escrever("Projeto Phoenix", 52, 112, 82, PRETO) + linhas(
+            TEXTO, ["Vida pessoal em um só aplicativo.", "Cada pena é uma tabela do banco, cada ponto é uma coluna"], 57, 166, 29, PRETO)
+    estilo = ".p{animation:p 1.8s cubic-bezier(.2,.8,.2,1) backwards}@keyframes p{from{transform:rotate(var(--g)) scale(.35)}}"
+    return svg(largura, altura, AMARELO,
+               "Duas asas abertas formadas por 21 penas, uma por tabela do banco, com 173 pontos, um por coluna.",
+               corpo, estilo)
+
+
+def phoenix_telas(pequeno):
+    d = DADOS["phoenix"]
+    return leque(d["telas"], list(d["tabelas"]), set(),
+                 ("14 telas, um banco só", ["14 telas,", "um banco só"]),
+                 ("Tudo fica em um arquivo SQLite no seu computador", "Um arquivo SQLite, no seu PC"), "SQLite",
+                 "As 14 telas do aplicativo gravam no mesmo banco SQLite, que tem 21 tabelas.", pequeno)
+
+
+# ---------- Data lake ----------
+
+
+def datalake_abertura(pequeno):
+    roteiros = DADOS["datalake"]["roteiros"]
+    if pequeno:
+        largura, altura, x0, passo, filas, y0, vao, onda = 640, 1010, 42, 8.4, 3, 420, 122, 9
+    else:
+        largura, altura, x0, passo, filas, y0, vao, onda = 1200, 850, 60, 10.85, 2, 306, 112, 13
+    sorteio = np.random.default_rng(7)
+    corpo = ""
+    for i, (nome, partes) in enumerate(roteiros.items()):
+        feitas, canceladas, remarcadas = (round(p / 100) for p in partes)
+        total = feitas + canceladas + remarcadas
+        marcas = np.array(["f"] * feitas + ["c"] * canceladas + ["r"] * remarcadas)
+        sorteio.shuffle(marcas)
+        y = y0 + i * vao
+        grupos = {"f": "", "c": "", "r": ""}
+        for k in range(total):
+            coluna, fila = divmod(k, filas)
+            x = x0 + coluna * passo
+            sobe = np.sin(coluna * passo / (62 if pequeno else 92) + i * 1.3) * onda
+            grupos[marcas[k]] += f'<circle cx="{x:.1f}" cy="{y + sobe + fila * passo:.1f}" r="{passo * 0.37:.1f}"/>'
+        corpo += TEXTO.escrever(nome, x0 - 4, y - (24 if pequeno else 28), 27 if pequeno else 26, PRETO)
+        corpo += (f'<g class="q" style="animation-delay:{i * 0.18:.2f}s"><g fill="{PRETO}">{grupos["f"]}</g>'
+                  f'<g fill="{CLARO}">{grupos["c"]}</g><g fill="{MOSTARDA}">{grupos["r"]}</g></g>')
+    if pequeno:
+        corpo += linhas(TITULO, ["Tour4Friends", "Data Lake"], 34, 88, 66, PRETO, 1.04) + linhas(
+            TEXTO, ["100 mil reservas simuladas,", "cada ponto são 100"], 37, 212, 30, PRETO)
+        ly, tam, xs = 330, 23, (42, 236, 430)
+    else:
+        corpo += TITULO.escrever("Tour4Friends Data Lake", 52, 112, 72, PRETO) + TEXTO.escrever(
+            "100 mil reservas simuladas em cinco roteiros. Cada ponto são 100", 56, 166, 29, PRETO)
+        ly, tam, xs = 226, 25, (62, 262, 462)
+    for x, texto, cor in zip(xs, ("Concluídas", "Canceladas", "Reagendadas"), (PRETO, CLARO, MOSTARDA)):
+        corpo += f'<circle cx="{x + 5}" cy="{ly - 8}" r="9" fill="{cor}"/>' + TEXTO.escrever(texto, x + 24, ly, tam, PRETO)
+    estilo = ".q{animation:q 2.2s cubic-bezier(.3,0,.2,1) backwards}@keyframes q{from{clip-path:inset(-20px 100% -20px 0)}to{clip-path:inset(-20px 0 -20px 0)}}"
+    return svg(largura, altura, AMARELO,
+               "Cinco trilhas de pontos, uma por roteiro, somam 100 mil reservas simuladas. Cerca de 88% foram concluídas, 7% canceladas e 5% reagendadas.",
+               corpo, estilo)
+
+
+def datalake_camadas(pequeno):
+    d = DADOS["datalake"]
+    return leque(d["arquivos"], d["gold"], set(d["gold"]),
+                 ("Do CSV à resposta", ["Do CSV", "à resposta"]),
+                 ("Seis fontes passam por Bronze e Silver e viram cinco tabelas Gold", "Seis fontes, cinco tabelas Gold"), "Data Lake",
+                 "Seis arquivos passam pelas camadas Bronze e Silver e viram cinco tabelas Gold.", pequeno)
+
+
+def recortar(desenho, topo):
+    """Tira a faixa do título para usar a imagem dentro da página do projeto."""
+    largura, altura = map(int, re.search(r'viewBox="0 0 (\d+) (\d+)"', desenho).groups())
+    desenho = re.sub(r'viewBox="0 0 \d+ \d+"', f'viewBox="0 {topo} {largura} {altura - topo}"', desenho, count=1)
+    return re.sub(r'(<svg[^>]*?) width="\d+" height="\d+"', rf'\1 width="{largura}" height="{altura - topo}"', desenho, count=1)
+
+
+# altura da faixa do título em cada imagem: tela grande e celular
 PROJETOS = {
-    "fraudes": {"abertura": fraudes_abertura, "decisao": fraudes_decisao, "arquitetura": fraudes_arquitetura},
-    "netflix": {"abertura": netflix_abertura, "colunas": netflix_colunas},
-    "t4f": {"abertura": t4f_abertura, "dados": t4f_dados},
+    "fraudes": {"abertura": (fraudes_abertura, 212, 262), "decisao": (fraudes_decisao, 172, 204), "arquitetura": (fraudes_arquitetura, 172, 204)},
+    "netflix": {"abertura": (netflix_abertura, 222, 268), "colunas": (netflix_colunas, 172, 208)},
+    "t4f": {"abertura": (t4f_abertura, 186, 312), "dados": (t4f_dados, 172, 208)},
+    "phoenix": {"abertura": (phoenix_abertura, 214, 312), "telas": (phoenix_telas, 172, 208)},
+    "datalake": {"abertura": (datalake_abertura, 188, 288), "camadas": (datalake_camadas, 172, 208)},
 }
 
 if __name__ == "__main__":
     projeto, destino = sys.argv[1], Path(sys.argv[2])
+    # a página do T4F fica em outra pasta, que o Vite publica: passe-a como terceiro argumento
+    destino_pagina = Path(sys.argv[3]) if len(sys.argv) > 3 else destino
     destino.mkdir(parents=True, exist_ok=True)
-    for nome, desenhar in PROJETOS[projeto].items():
-        for sufixo, pequeno in (("", False), ("-celular", True)):
-            (destino / f"{nome}{sufixo}.svg").write_text(desenhar(pequeno), encoding="utf-8")
+    for nome, (desenhar, *topos) in PROJETOS[projeto].items():
+        for sufixo, pequeno, topo in (("", False, topos[0]), ("-celular", True, topos[1])):
+            desenho = desenhar(pequeno)
+            (destino / f"{nome}{sufixo}.svg").write_text(desenho, encoding="utf-8")
+            (destino_pagina / f"{nome}-pagina{sufixo}.svg").write_text(recortar(desenho, topo), encoding="utf-8")
     print(projeto, "pronto em", destino)
