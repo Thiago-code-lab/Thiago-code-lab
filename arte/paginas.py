@@ -128,7 +128,7 @@ PAGINAS = {
         nota="Projeto Integrador IV da Fatec Ipiranga, feito por Pablo Roberto, Lucas Antonio, Thiago Cardoso, William Nunes e Daniel Fernando.",
     ),
     "projeto-phoenix": dict(
-        arquivo="docs/index.html", imagens="images/", titulo="Projeto Phoenix",
+        arquivo="index.html", imagens="docs/images/", titulo="Projeto Phoenix",
         resumo="Metas, hábitos, finanças e estudos em um aplicativo de desktop",
         lead="Um aplicativo de desktop que junta metas, hábitos, finanças, leitura, saúde e projetos. Os dados ficam só no seu computador.",
         legenda="Cada pena é uma das 21 tabelas do banco, e cada ponto é uma coluna.",
