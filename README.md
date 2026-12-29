@@ -1,63 +1,70 @@
-<div align="center">
+# Thiago Cardoso
 
-# Hey there, I'm Thiago! 👋
+**Cloud & Data Engineer em São Paulo.** Fundei a [CloudStudy](https://www.cloudstudy.com.br/), plataforma de estudos para certificações AWS que roda em produção na própria AWS, e mantenho guias open source com mais de 2.700 estrelas.
 
-Cloud Engineer — I build and run production systems on AWS.
+Aberto a vagas de **Cloud, DevOps e Engenharia de Dados**, em São Paulo ou remoto.
 
+[LinkedIn](https://www.linkedin.com/in/analyticsthiagocardoso/) · [Portfólio](https://thiago-code-lab.github.io/) · [analyticsdev.thiago@gmail.com](mailto:analyticsdev.thiago@gmail.com)
 
-<a href="https://apps.apple.com/br/app/cloudstudy/id6833570271">
-  <img src="https://img.shields.io/badge/CloudStudy-App%20Store-black?style=for-the-badge&logo=apple&logoColor=white" alt="CloudStudy App"/>
-</a>
+## O que eu construí
 
-> **Open to new opportunities as a Cloud Engineer / DevOps**
+### [CloudStudy](https://www.cloudstudy.com.br/): SaaS em produção na AWS
 
-### 3x AWS Certified (SAA-C03 · CLF-C02 · AIF-C01) · 2,700+ ⭐ across AWS open-source repos • Founder of [CloudStudy](https://www.cloudstudy.com.br/).
+Trilhas, simulados e flashcards para certificações AWS, na web e no [iPhone](https://apps.apple.com/br/app/cloudstudy/id6833570271). Chegou a 300 usuários nas primeiras 48 horas.
 
-### Technologies
+- **Infraestrutura:** ECS/Fargate, RDS PostgreSQL, ALB e Route 53, provisionados com Terraform.
+- **Entrega:** GitHub Actions com OIDC, sem chaves AWS de longa duração.
 
-AWS • Terraform • Docker • Python • Linux • GitHub Actions • PostgreSQL
+### [Detecção de fraudes na AWS](https://github.com/Thiago-code-lab/aws-streaming-fraud-detection): pipeline de dados
+
+Avalia transações sintéticas com regras explicáveis e grava Parquet particionado para consulta no Athena.
+
+- **Stack:** Python, S3, Glue Data Catalog, Athena, Terraform e Kinesis (streaming opcional).
+- **Teste sem conta AWS:** a demonstração roda local, com um comando.
+
+### [T4F Performance](https://github.com/Thiago-code-lab/Dashboards-Tour4Friends): BI para uma agência de turismo
+
+Painéis de demanda, reservas e hospedagem, feitos em equipe na Fatec Ipiranga com dados simulados. [Ver funcionando](https://thiago-code-lab.github.io/Dashboards-Tour4Friends/).
+
+- **Stack:** React, TypeScript, FastAPI e PostgreSQL.
+
+### [Pipeline ETL Netflix](https://github.com/Thiago-code-lab/data-engineering-netflix): do CSV ao PostgreSQL
+
+Valida, transforma e carrega 8.807 títulos, com análises e visualizações no final.
+
+- **Stack:** Python, Pandas, SQLAlchemy, PostgreSQL e Docker.
+
+## Open source e ensino
+
+| Guia em português | Certificação |
+|---|---|
+| [Solutions Architect Associate](https://github.com/Thiago-code-lab/aws-certified-solutions-architect-associate-brasil) ![Estrelas](https://img.shields.io/github/stars/Thiago-code-lab/aws-certified-solutions-architect-associate-brasil?style=flat&label=%E2%98%85) | SAA-C03 |
+| [Cloud Practitioner](https://github.com/Thiago-code-lab/aws-certified-cloud-practitioner-brasil) ![Estrelas](https://img.shields.io/github/stars/Thiago-code-lab/aws-certified-cloud-practitioner-brasil?style=flat&label=%E2%98%85) | CLF-C02 |
+| [AI Practitioner](https://github.com/Thiago-code-lab/aws-certified-ai-practitioner-brasil) ![Estrelas](https://img.shields.io/github/stars/Thiago-code-lab/aws-certified-ai-practitioner-brasil?style=flat&label=%E2%98%85) | AIF-C01 |
+| [Solutions Architect Professional](https://github.com/Thiago-code-lab/aws-certified-solutions-architect-professional-brasil) ![Estrelas](https://img.shields.io/github/stars/Thiago-code-lab/aws-certified-solutions-architect-professional-brasil?style=flat&label=%E2%98%85) | SAP-C02 |
+
+Também dou o curso [Engenharia de Dados na AWS](https://www.udemy.com/course/engenharia-de-dados-na-aws-do-zero-aos-projetos-reais/?referralCode=E28670B9116BA68E08A9) na Udemy, com [materiais e projetos abertos](https://github.com/Thiago-code-lab/aws-data-engineering-course).
+
+## Tecnologias
+
+- **Dados:** Python, SQL, Pandas, PostgreSQL, S3, Glue, Athena, Kinesis
+- **Cloud e DevOps:** AWS, Terraform, Docker, GitHub Actions, Linux
+
+## Experiência e formação
+
+- **CloudStudy**, fundador e engenheiro (jun/2026 até hoje)
+- **Pixxel**, Analista de Cloud Jr (fev a jun/2026)
+- **Compass UOL**, estágio em DevSecOps (jul a dez/2025)
+- **Fatec Ipiranga**, Big Data para Negócios (conclusão prevista em 2027)
+
+## Certificações AWS
+
+<a href="https://www.credly.com/users/thiago-cardoso-davi"><img src="./Solution%20Architect%20(1).png" height="105" alt="AWS Certified Solutions Architect Associate"></a>
+<a href="https://www.credly.com/users/thiago-cardoso-davi"><img src="./CloudPractitioner%20(1).png" height="105" alt="AWS Certified Cloud Practitioner"></a>
+<a href="https://www.credly.com/users/thiago-cardoso-davi"><img src="./IaPractitioner%20(1).png" height="105" alt="AWS Certified AI Practitioner"></a>
+
+Outros certificados: Google Data Analytics e Cisco Cyber Threat Management.
 
 ---
 
-### Certifications
-
-<p align="center">
-  <img src="./Solution Architect (1).png" height="105" alt="AWS Solutions Architect Associate"/>
-  <img src="./CloudPractitioner (1).png" height="105" alt="AWS Cloud Practitioner"/>
-  <img src="./IaPractitioner (1).png" height="105" alt="AWS AI Practitioner"/>
-  <img src="https://github.com/user-attachments/assets/0048a841-9666-4e54-8b85-3c13e07bf2d0" height="100" alt="Google Data Analytics"/>
-  <img src="https://github.com/user-attachments/assets/7be12a9b-55b0-4880-8107-91e9f75b2253" height="100" alt="Google Certification"/>
-  <img src="https://github.com/user-attachments/assets/6757613c-18b7-4202-9c81-3d24fa9a44de" height="100" alt="Cisco Cyber Threat Management"/>
-  <img src="https://github.com/user-attachments/assets/2c06e9eb-2be5-47b4-8a97-022a74a3ba3d" height="100" alt="Cisco Network Technician"/>
-</p>
-
----
-
-<div align="center">
-Find me around the web
-
-<p>
-  <a href="https://apps.apple.com/br/app/cloudstudy/id6833570271">
-    <img src="https://img.shields.io/badge/CloudStudy-App%20Store-black?style=for-the-badge&logo=apple&logoColor=white" alt="CloudStudy"/>
-  </a>
-
-  <a href="https://www.linkedin.com/in/analyticsthiagocardoso/">
-    <img src="https://img.shields.io/badge/LinkedIn-00A8FF?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-  </a>
-
-  <a href="https://thiago-code-lab.github.io/">
-    <img src="https://img.shields.io/badge/Portfólio-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Portfólio"/>
-  </a>
-
-  <a href="https://www.instagram.com/">
-    <img src="https://img.shields.io/badge/Instagram-FF1493?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/>
-  </a>
-
-  <a href="https://www.credly.com/users/thiago-cardoso-davi">
-    <img src="https://img.shields.io/badge/Credly-FF6B00?style=for-the-badge&logo=credly&logoColor=white" alt="Credly"/>
-  </a>
-
-</p>
-</div>
-
-[![Udemy](https://img.shields.io/badge/Udemy-A435F0?style=for-the-badge&logo=udemy&logoColor=white)](https://www.udemy.com/user/thiago-cardoso-davi-2/)
+**In English:** Cloud & Data Engineer based in São Paulo, 3x AWS Certified. I founded CloudStudy, an AWS exam prep platform running in production on AWS, and maintain open source AWS study guides with 2,700+ stars. Open to Cloud, DevOps and Data Engineering roles.
