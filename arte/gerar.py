@@ -31,6 +31,7 @@ GUIAS = {
     "sap": "aws-certified-solutions-architect-professional-brasil",
 }
 AMARELO, PRETO, CLARO, APAGADO = "#FFC61A", "#15141A", "#FFFFFF", "#4A4853"
+EIXO = 294  # centro do rosto em retrato.png
 SEM_MOVIMENTO = "@media(prefers-reduced-motion:reduce){*{animation:none!important}}"
 
 
@@ -87,9 +88,9 @@ TITULO = Fonte("archivo-titulo.ttf", -0.02)
 TEXTO = Fonte("archivo-texto.ttf")
 
 
-def linhas(fonte, textos, x, y, tamanho, cor, altura=1.32):
+def linhas(fonte, textos, x, y, tamanho, cor, entrelinha=1.32, ancora="inicio"):
     return "".join(
-        fonte.escrever(t, x, y + i * tamanho * altura, tamanho, cor) for i, t in enumerate(textos)
+        fonte.escrever(t, x, y + i * tamanho * entrelinha, tamanho, cor, ancora) for i, t in enumerate(textos)
     )
 
 
@@ -157,22 +158,21 @@ def abertura(total, pontos, raios, pequeno):
     numero = f"{milhar(total)} pontos"
     if pequeno:
         corpo = (
-            retrato(pontos, raios, -46, 452, 1.17)
-            + linhas(TITULO, ["Thiago", "Cardoso"], 36, 118, 104, PRETO, 0.98)
-            + TEXTO.escrever("Cloud & Data Engineer, São Paulo", 40, 290, 34, PRETO)
-            + TITULO.escrever(numero, 40, 378, 42, PRETO)
-            + linhas(TEXTO, ["um para cada estrela dos meus", "guias gratuitos de AWS"], 40, 420, 30, PRETO)
+            retrato(pontos, raios, 320 - EIXO * 1.17, 452, 1.17)
+            + linhas(TITULO, ["Thiago", "Cardoso"], 320, 118, 104, PRETO, 0.98, "meio")
+            + TEXTO.escrever("Cloud & Data Engineer, São Paulo", 320, 290, 34, PRETO, "meio")
+            + TITULO.escrever(numero, 320, 378, 42, PRETO, "meio")
+            + linhas(TEXTO, ["um para cada estrela dos meus", "guias gratuitos de AWS"], 320, 420, 30, PRETO, 1.32, "meio")
         )
         largura, altura = 640, 980
     else:
         corpo = (
-            retrato(pontos, raios, 470, 124, 1.316)
-            + linhas(TITULO, ["Thiago", "Cardoso"], 54, 148, 114, PRETO, 1.0)
-            + TEXTO.escrever("Cloud & Data Engineer, São Paulo", 58, 326, 32, PRETO)
-            + TITULO.escrever(numero, 58, 560, 44, PRETO)
-            + linhas(TEXTO, ["um para cada estrela", "dos meus guias", "gratuitos de AWS"], 58, 600, 27, PRETO)
+            retrato(pontos, raios, 600 - EIXO * 1.316, 286, 1.316)
+            + TITULO.escrever("Thiago Cardoso", 600, 134, 108, PRETO, "meio")
+            + TEXTO.escrever("Cloud & Data Engineer, São Paulo", 600, 190, 34, PRETO, "meio")
+            + TEXTO.escrever(f"{numero}, um para cada estrela dos meus guias gratuitos de AWS", 600, 240, 27, PRETO, "meio")
         )
-        largura, altura = 1200, 720
+        largura, altura = 1200, 882
     descricao = (
         f"Thiago Cardoso, Cloud &amp; Data Engineer em São Paulo. Retrato feito com {milhar(total)} "
         "pontos, um para cada estrela dos guias gratuitos de AWS."
@@ -238,11 +238,11 @@ def cloudstudy(pequeno):
             base = y + (98 if u == 940 else 70)
             corpo += TITULO.escrever(nome, x, base, 24, CLARO, "meio") + TEXTO.escrever(papel, x, base + 29, 22, "#C9C7D1", "meio")
     if pequeno:
-        corpo += TITULO.escrever("CloudStudy", 36, 92, 72, CLARO) + linhas(
-            TEXTO, ["Cada ponto é um dos 300 usuários", "das primeiras 48 horas"], 38, 140, 31, CLARO)
+        corpo += TITULO.escrever("CloudStudy", 320, 92, 72, CLARO, "meio") + linhas(
+            TEXTO, ["Cada ponto é um dos 300 usuários", "das primeiras 48 horas"], 320, 140, 31, CLARO, 1.32, "meio")
     else:
-        corpo += TITULO.escrever("CloudStudy", 52, 102, 72, CLARO) + TEXTO.escrever(
-            "Cada ponto é um dos 300 usuários das primeiras 48 horas", 56, 150, 28, CLARO)
+        corpo += TITULO.escrever("CloudStudy", 600, 102, 72, CLARO, "meio") + TEXTO.escrever(
+            "Cada ponto é um dos 300 usuários das primeiras 48 horas", 600, 150, 28, CLARO, "meio")
     return svg(largura, altura, PRETO,
                "CloudStudy na AWS: 300 pontos, os usuários das primeiras 48 horas, passam por Route 53, "
                "Load Balancer, ECS/Fargate e RDS PostgreSQL.", corpo, "".join(estilo))
@@ -275,11 +275,11 @@ def fraudes(pequeno):
         f"@keyframes b{{0%{{opacity:1;transform:translateX(0)}}23%{{opacity:1;transform:translateX({fim - x0 + 24:.0f}px)}}23.5%,100%{{opacity:0;transform:translateX({fim - x0 + 24:.0f}px)}}}}"
     )
     if pequeno:
-        corpo += linhas(TITULO, ["1.000 transações,", "223 suspeitas"], 36, 76, 49, CLARO, 1.08) + TEXTO.escrever(
-            "Demonstração com dados sintéticos", 38, 188, 31, CLARO)
+        corpo += linhas(TITULO, ["1.000 transações,", "223 suspeitas"], 320, 76, 49, CLARO, 1.08, "meio") + TEXTO.escrever(
+            "Demonstração com dados sintéticos", 320, 188, 31, CLARO, "meio")
     else:
-        corpo += TITULO.escrever("1.000 transações, 223 suspeitas", 50, 92, 54, CLARO) + TEXTO.escrever(
-            "Resultado da demonstração do pipeline, com dados sintéticos", 54, 140, 28, CLARO)
+        corpo += TITULO.escrever("1.000 transações, 223 suspeitas", 600, 92, 54, CLARO, "meio") + TEXTO.escrever(
+            "Resultado da demonstração do pipeline, com dados sintéticos", 600, 140, 28, CLARO, "meio")
     return svg(largura, altura, PRETO,
                "Mil pontos, um por transação sintética. O pipeline destaca 223 como suspeitas.", corpo, estilo)
 
@@ -317,11 +317,11 @@ def netflix(pequeno):
     corpo += TITULO.escrever("6.131 filmes", x0 - 4, y0 - 26, tam, "#C9C7D1")
     corpo += TITULO.escrever("2.676 séries", corte - (54 if pequeno else 0), y0 - 26, tam, AMARELO)
     if pequeno:
-        corpo += linhas(TITULO, ["8.807 títulos,", "um banco"], 36, 76, 49, CLARO, 1.08) + TEXTO.escrever(
-            "Do CSV da Netflix ao PostgreSQL", 38, 188, 31, CLARO)
+        corpo += linhas(TITULO, ["8.807 títulos,", "um banco"], 320, 76, 49, CLARO, 1.08, "meio") + TEXTO.escrever(
+            "Do CSV da Netflix ao PostgreSQL", 320, 188, 31, CLARO, "meio")
     else:
-        corpo += TITULO.escrever("8.807 títulos, um banco", 50, 92, 56, CLARO) + TEXTO.escrever(
-            "Catálogo da Netflix, do CSV ao PostgreSQL", 54, 140, 28, CLARO)
+        corpo += TITULO.escrever("8.807 títulos, um banco", 600, 92, 56, CLARO, "meio") + TEXTO.escrever(
+            "Catálogo da Netflix, do CSV ao PostgreSQL", 600, 140, 28, CLARO, "meio")
     estilo = (
         ".c{transform-box:fill-box;transform-origin:0 0;animation:c 14s cubic-bezier(.3,0,.2,1) infinite}"
         "@keyframes c{0%{transform:scaleX(0)}24%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}"

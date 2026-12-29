@@ -1,3 +1,5 @@
+<div align="center">
+
 <a href="https://thiago-code-lab.github.io/">
 <picture>
 <source media="(max-width: 600px)" srcset="arte/abertura-celular.svg">
@@ -5,7 +7,7 @@
 </picture>
 </a>
 
-<h3 align="center"><a href="https://thiago-code-lab.github.io/">Portfólio</a> &nbsp;&nbsp; <a href="https://www.linkedin.com/in/analyticsthiagocardoso/">LinkedIn</a> &nbsp;&nbsp; <a href="mailto:analyticsdev.thiago@gmail.com">E-mail</a></h3>
+<h3><a href="https://thiago-code-lab.github.io/">Portfólio</a> &nbsp;&nbsp; <a href="https://www.linkedin.com/in/analyticsthiagocardoso/">LinkedIn</a> &nbsp;&nbsp; <a href="mailto:analyticsdev.thiago@gmail.com">E-mail</a></h3>
 
 Construo pipelines de dados e a infraestrutura que os mantém no ar. **Aberto a vagas de Cloud, DevOps e Engenharia de Dados**, em São Paulo ou remoto.
 
@@ -90,12 +92,18 @@ Também dou o curso [Engenharia de Dados na AWS](https://www.udemy.com/course/en
 
 Cloud & Data Engineer based in São Paulo, 3x AWS Certified. I build data pipelines and the infrastructure that keeps them running. Open to Cloud, DevOps and Data Engineering roles, in São Paulo or remote.
 
-- **The portrait** is a pipeline: every day it counts the stars on my four AWS guides and redraws my face with that many dots.
-- **CloudStudy** is my AWS exam prep platform, running in production on ECS/Fargate and RDS PostgreSQL. It reached 300 users in its first 48 hours.
-- **Fraud detection** scores synthetic transactions with explainable rules. Its demo flags 223 of 1,000, and you can reproduce it locally without an AWS account.
-- **Netflix ETL** validates, transforms and loads 8,807 titles into PostgreSQL.
-- **T4F Performance** is a team BI project for a travel agency, using simulated data.
+**The portrait** is a pipeline: every day it counts the stars on my four AWS guides and redraws my face with that many dots.
+
+**CloudStudy** is my AWS exam prep platform, running in production on ECS/Fargate and RDS PostgreSQL. It reached 300 users in its first 48 hours.
+
+**Fraud detection** scores synthetic transactions with explainable rules. Its demo flags 223 of 1,000, and you can reproduce it locally without an AWS account.
+
+**Netflix ETL** validates, transforms and loads 8,807 titles into PostgreSQL.
+
+**T4F Performance** is a team BI project for a travel agency, using simulated data.
 
 The [portfolio](https://thiago-code-lab.github.io/) is available in English.
 
 </details>
+
+</div>
