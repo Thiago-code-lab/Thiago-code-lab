@@ -11,7 +11,7 @@
 
 Construo pipelines de dados e a infraestrutura que os mantém no ar. **Aberto a vagas de Cloud, DevOps e Engenharia de Dados**, em São Paulo ou remoto.
 
-O retrato acima é um pipeline: todo dia ele conta as estrelas dos meus quatro guias, hoje <!--total-->2.707<!--/-->, e redesenha meu rosto com esse número de pontos. Se você der uma estrela, vira um deles. [Ver o código](arte/gerar.py)
+O retrato acima é um pipeline: todo dia ele conta as estrelas dos meus quatro guias, hoje <!--total-->2.708<!--/-->, e redesenha meu rosto com esse número de pontos. Se você der uma estrela, vira um deles. [Ver o código](arte/gerar.py)
 
 <br>
 
@@ -66,7 +66,7 @@ BI de demanda, reservas e hospedagem para uma agência de turismo, com dados sim
 
 | Guia | Prova | Estrelas |
 |:--|:--|--:|
-| [Solutions Architect Associate](https://github.com/Thiago-code-lab/aws-certified-solutions-architect-associate-brasil) | SAA-C03 | <!--saa-->1.299<!--/--> |
+| [Solutions Architect Associate](https://github.com/Thiago-code-lab/aws-certified-solutions-architect-associate-brasil) | SAA-C03 | <!--saa-->1.300<!--/--> |
 | [Cloud Practitioner](https://github.com/Thiago-code-lab/aws-certified-cloud-practitioner-brasil) | CLF-C02 | <!--clf-->785<!--/--> |
 | [AI Practitioner](https://github.com/Thiago-code-lab/aws-certified-ai-practitioner-brasil) | AIF-C01 | <!--aif-->467<!--/--> |
 | [Solutions Architect Professional](https://github.com/Thiago-code-lab/aws-certified-solutions-architect-professional-brasil) | SAP-C02 | <!--sap-->156<!--/--> |
