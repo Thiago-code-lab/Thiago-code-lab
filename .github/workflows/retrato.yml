@@ -33,11 +33,21 @@ jobs:
         run: python arte/gerar.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Publicar se algo mudou
+      # Uma linha por dia com as estrelas de cada guia. O commit sai em nome do dono do perfil, no fuso de São Paulo.
+      - name: Registrar o dia e publicar
+        env:
+          TZ: America/Sao_Paulo
         run: |
-          git diff --quiet && exit 0
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Atualiza retrato e estrelas"
+          historico=arte/historico.csv
+          hoje=$(date +%F)
+          [ -f "$historico" ] || echo "data,saa,clf,aif,sap" > "$historico"
+          if ! grep -q "^$hoje," "$historico"; then
+            echo "$hoje,$(jq -r '[.saa, .clf, .aif, .sap] | join(",")' arte/estrelas.json)" >> "$historico"
+          fi
+          git add -A arte README.md
+          git diff --cached --quiet && exit 0
+          git config user.name "Thiago Cardoso"
+          git config user.email "174836112+Thiago-code-lab@users.noreply.github.com"
+          git commit -m "Registra as estrelas de $hoje"
           git pull --rebase
           git push
